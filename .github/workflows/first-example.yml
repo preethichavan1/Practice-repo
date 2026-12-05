@@ -9,11 +9,15 @@ jobs:
       - name: Checkout repo
         uses: actions/Checkout@v4
 
-      - name: welcome message
-        run: echo "my first github actions job"
+      - name: List and read files
+        run: |
+         echo "my first github actions job"
+         ls -ltra
+         cat README.md
+      - name: Generate ASCII Artwork
+        run: cowsay -f dragon "Run lala" >> dargo.txt
+    #name: list files
+      # run: ls 
 
-      - name: list files
-        run: ls 
-
-      - name: read files
-        run:  cat README.md
+     #name: read files
+     #run:  cat README.md
