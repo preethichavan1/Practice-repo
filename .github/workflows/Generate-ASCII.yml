@@ -23,4 +23,4 @@ jobs:
         run:  cat dargon.md
 
       - name: checkout repo files
-        run: ls
+        run: ls -ltra
