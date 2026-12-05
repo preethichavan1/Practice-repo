@@ -20,7 +20,7 @@ jobs:
         run: grep -i "lala" dargon.txt 
 
       - name: read files
-        run:  cat dargon.md
+        run:  cat dargon.txt
 
       - name: checkout repo files
         run: ls -ltra
