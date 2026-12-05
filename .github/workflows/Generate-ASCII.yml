@@ -1,0 +1,26 @@
+name: Generate ASCII Artwork
+
+on: 
+  push
+
+jobs: 
+  ASCII_job: 
+      runs-on: ubuntu-latest
+      steps: 
+      - name: Checkout repo
+        uses: actions/Checkout@v4
+
+      - name: List and read files
+        run: sudo apt-get install cowsay -y
+         
+      - name: Generate ASCII Artwork
+        run: cowsay -f dragon "Run lala" >> dargon.txt
+
+      - name: Test files exists
+        run: grep -i "dargon" dargon.txt 
+
+      - name: read files
+        run:  cat dargon.md
+
+      - name: checkout repo files
+        run: ls
