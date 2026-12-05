@@ -15,7 +15,7 @@ jobs:
          ls -ltra
          cat README.md
       - name: Generate ASCII Artwork
-        run: cowsay -f dragon "Run lala" >> dargo.txt
+        run: cowsay -f dragon "Run lala" >> dargon.txt
     #name: list files
       # run: ls 
 
