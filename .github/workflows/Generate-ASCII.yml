@@ -1,6 +1,8 @@
 name: Generate ASCII Artwork
+
 on:
   push:
+
 jobs:
   build_job_1:
     runs-on: ubuntu-latest
@@ -12,33 +14,34 @@ jobs:
         run: cowsay -f dragon "Run for cover, I am a DRAGON....RAWR" >> dragon.txt
 
       - name: Upload Dragon text file
-        uses: actions/upload-artifact@v3
+        uses: actions/upload-artifact@v4
         with:
           name: dragon-text-file
           path: dragon.txt
+
   test_job_2:
-  needs: build_job_1
-  runs-on: ubuntu-latest
-  steps:
-    - name: Download Dragon text file
-      uses: actions/download-artifact@v3
-      with:
-        name: dragon-text-file
-        path: dragon.txt
+    needs: build_job_1
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Dragon text file
+        uses: actions/download-artifact@v4
+        with:
+          name: dragon-text-file
 
-    - name: Verify Content
-      run: grep -i "dragon" dragon.txt
+      - name: Verify Content
+        run: grep -i "dragon" dragon.txt
+
   deploy_job_3:
-  needs: test_job_2
-  runs-on: ubuntu-latest
-  steps:
-    - name: Download Dragon text file
-      uses: actions/download-artifact@v3
-      with:
-        name: dragon-text-file
+    needs: test_job_2
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download Dragon text file
+        uses: actions/download-artifact@v4
+        with:
+          name: dragon-text-file
 
-    - name: Display File
-      run: cat dragon.txt
+      - name: Display File
+        run: cat dragon.txt
 
-    - name: Deploy
-      run: echo "Deploying ......"
+      - name: Deploy
+        run: echo "Deploying ......"
