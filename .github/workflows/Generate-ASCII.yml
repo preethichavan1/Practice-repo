@@ -24,6 +24,7 @@ jobs:
       uses: actions/download-artifact@v3
       with:
         name: dragon-text-file
+        path: dragon.txt
 
     - name: Verify Content
       run: grep -i "dragon" dragon.txt
