@@ -3,24 +3,17 @@ name: Generate ASCII Artwork
 on: 
   push
 
-jobs: 
-  ASCII_job: 
-      runs-on: ubuntu-latest
-      steps: 
-      - name: Checkout repo
-        uses: actions/Checkout@v4
+jobs:
+  ascii_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-      - name: List and read files
-        run: sudo apt-get install cowsay -y
-         
-      - name: Generate ASCII Artwork
-        run: cowsay -f dragon "Run lala" >> dargon.txt
-
-      - name: Test files exists
-        run: grep -i "lala" dargon.txt 
-
-      - name: read files
-        run:  cat dargon.txt
-
-      - name: checkout repo files
+      - name: List Current Files
         run: ls -ltra
+
+      - name: Run ASCII Art Script
+        run: |
+          chmod +x ascii-script.sh
+          ./ascii-script.sh
